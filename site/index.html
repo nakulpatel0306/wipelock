@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WipeLock - Lock Your Mac's Keyboard And Trackpad While You Clean</title>
+  <meta name="description" content="A free Mac app that turns your screen into a little car wash and locks the keyboard and trackpad so you can wipe them down. Press Cmd + Shift + U to unlock.">
+  <meta name="theme-color" content="#120e33">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WipeLock - Lock Your Mac's Keyboard And Trackpad While You Clean">
+  <meta property="og:description" content="A free Mac app that locks the keyboard and trackpad so you can wipe them down. Try the car wash in your browser.">
+  <meta property="og:url" content="https://nakulpatel0306.github.io/wipelock/">
+  <meta property="og:image" content="https://nakulpatel0306.github.io/wipelock/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The WipeLock lock screen: a rubber duck in a shower cap with a sponge and spray bottle above Scrub-a-dub-dub, press Command Shift U to unlock">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#download">Skip to download</a>
+
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <defs>
+      <path id="sparkle" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/>
+    </defs>
+  </svg>
+
+  <header class="hero">
+    <!-- What the squeegee leaves behind, like your desktop behind the real cover -->
+    <section class="desk" id="desk" aria-labelledby="desk-title" inert>
+      <div class="finish">
+        <img class="finish-duck" src="duck.webp" width="150" height="150" alt="">
+        <p class="desk-title" id="desk-title">
+          <svg class="spark s1" viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg>
+          Squeaky clean
+          <svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><use href="#sparkle"/></svg>
+        </p>
+        <dl class="stats" id="stats">
+          <div><dt>Scrub time</dt><dd id="stat-time">0:00</dd></div>
+          <div><dt>Pokes blocked</dt><dd id="stat-blocked">0</dd></div>
+          <div><dt>Shine level</dt><dd id="stat-shine">Grubby</dd></div>
+        </dl>
+        <p class="desk-result" id="result" aria-live="polite"></p>
+        <p class="desk-lede">That was WipeLock, a free Mac app that locks your keyboard and trackpad so you can wipe them down. The real one blocks every key, click and swipe until you press ⌘ ⇧ U.</p>
+        <div class="desk-actions">
+          <a class="button primary" href="https://github.com/nakulpatel0306/wipelock/releases/latest">Download for Mac</a>
+          <button class="button" type="button" id="relock">Wash again</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="cover" id="cover" tabindex="0" role="application"
+         aria-label="WipeLock lock screen, browser demo"
+         aria-describedby="cover-help">
+      <div class="fx" id="bubbles" aria-hidden="true"></div>
+      <div class="cover-stack">
+        <span class="duck" id="duck"><img class="duck-hop" src="duck.webp" width="240" height="240" alt=""></span>
+        <p class="kicker"><span class="dot"></span>Car wash in progress</p>
+        <h2 class="cover-title" id="cover-title">Scrub-a-dub-dub</h2>
+        <p class="cover-sub">Your keyboard and trackpad are locked. Scrub away.</p>
+        <p class="hint">
+          <span>Press</span>
+          <span class="keys"><kbd class="cap" id="cap-mod">⌘</kbd><kbd class="cap" id="cap-shift">⇧</kbd><kbd class="cap" id="cap-u">U</kbd></span>
+          <span>to unlock</span>
+        </p>
+      </div>
+      <div class="cover-foot">
+        <div class="gauge">
+          <span class="gauge-label">Unlocks on its own in</span>
+          <span class="gauge-value" id="countdown">1:00</span>
+        </div>
+        <div class="gauge shine">
+          <span class="gauge-label">Shine level <b id="shine-word">Grubby</b></span>
+          <span class="meter" aria-hidden="true"><span class="meter-fill" id="meter"></span></span>
+        </div>
+        <div class="gauge end">
+          <span class="gauge-label">Pokes blocked</span>
+          <span class="gauge-value" id="blocked">0</span>
+        </div>
+      </div>
+      <div class="fx" id="bursts" aria-hidden="true"></div>
+      <p class="sr-only" id="cover-help">Keys and clicks here are caught and counted. Press <span class="mod-name">Command</span> Shift U to unlock, or use the Unlock button. Tab leaves the demo.</p>
+    </div>
+
+    <div class="squeegee" id="squeegee" aria-hidden="true">
+      <span class="blade"></span><span class="handle"></span>
+    </div>
+
+    <div class="topbar">
+      <p class="brand"><img src="icon.png" width="32" height="32" alt="">WipeLock</p>
+      <div class="demo-note">
+        <span class="pill" id="pill">Browser demo · click and type</span>
+        <span class="note">A web page can't lock your keyboard. The Mac app can.</span>
+      </div>
+      <button class="button small" type="button" id="unlock">Unlock</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="download" aria-labelledby="download-title" tabindex="-1">
+      <div class="section-head">
+        <p class="eyebrow">Free · open source</p>
+        <h2 id="download-title">Download</h2>
+        <p>For macOS 11 Big Sur or later, on Apple silicon and Intel.</p>
+      </div>
+      <a class="button primary large" href="https://github.com/nakulpatel0306/wipelock/releases/latest">Download WipeLock for Mac</a>
+      <p class="fine">Unzip it and drag <strong>WipeLock.app</strong> into Applications, then open it from there.</p>
+
+      <ol class="steps" aria-label="First launch">
+        <li>
+          <p class="cycle">Pre-soak</p>
+          <h3>Open Anyway</h3>
+          <p>WipeLock isn't notarized by Apple (that needs a paid developer account), so the first time macOS says <q>“WipeLock” Not Opened</q>. Click <strong>Done</strong>, then go to System Settings › Privacy &amp; Security, scroll down to Security and click <strong>Open Anyway</strong>. Confirm with your password and click <strong>Open Anyway</strong> once more.</p>
+        </li>
+        <li>
+          <p class="cycle">Rinse</p>
+          <h3>Allow Accessibility</h3>
+          <p>Blocking input needs Accessibility access. Click <strong>Open System Settings</strong> when WipeLock asks, switch on WipeLock under Privacy &amp; Security › Accessibility, then open WipeLock again. From then on, opening it locks straight away.</p>
+        </li>
+        <li>
+          <p class="cycle">Shine</p>
+          <h3>Scrub, then ⌘ ⇧ U</h3>
+          <p>Wipe down the keys and trackpad while the duck keeps watch. Press <strong>⌘ ⇧ U</strong> when you're done, or wait and it unlocks itself after 10 minutes.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="blocks-title">
+      <div class="section-head">
+        <p class="eyebrow">Fully sealed</p>
+        <h2 id="blocks-title">What it blocks</h2>
+        <p>Everything you'd touch with a cloth. ⌘ ⇧ U is the only way out, and a timer lets you out if you forget.</p>
+      </div>
+      <ul class="grid">
+        <li>
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle class="i-bubble" cx="24" cy="24" r="19"/><text x="24" y="31" text-anchor="middle">A</text></svg>
+          <h3>Every key</h3><p>Letters, modifiers, function keys, plus the media and brightness keys.</p>
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path class="i-star" d="M24 3l5 11 12-4-5 12 10 7-12 2 1 12-11-6-11 6 1-12-12-2 10-7-5-12 12 4z"/></svg>
+          <h3>Clicks and drags</h3><p>Every mouse button, trackpad click, pointer move and drag.</p>
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><path class="i-line" d="M10 16h24M14 24h24M10 32h24"/><path class="i-line pink" d="M34 10l6 6-6 6M38 26l6 6-6 6"/></svg>
+          <h3>Scrolling and gestures</h3><p>Two-finger scrolls, swipes, pinches and the other trackpad gestures.</p>
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><rect class="i-box" x="4" y="10" width="24" height="17" rx="3"/><rect class="i-box pink" x="20" y="18" width="24" height="17" rx="3"/><path class="i-line" d="M28 40h8"/></svg>
+          <h3>Every display</h3><p>A fullscreen cover goes up on each screen, with the Dock and menu bar hidden.</p>
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle class="i-box" cx="24" cy="26" r="17"/><path class="i-line pink" d="M24 26V16M20 5h8"/></svg>
+          <h3>A safety net</h3><p>Unlocks on its own after 10 minutes. Run <code>WipeLock 5</code> in a terminal for 5.</p>
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><circle class="i-bubble" cx="24" cy="24" r="19"/><path class="i-line" d="M17 24h14"/></svg>
+          <h3>Reduce Motion</h3><p>The bubbles, bursts, bobbing duck and squeegee all hold still when macOS asks for less motion.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="source-title">
+      <div class="section-head">
+        <p class="eyebrow">Under the hood</p>
+        <h2 id="source-title">Source</h2>
+        <p>About 1,400 lines of Swift: AppKit and Core Animation for the car wash, and a Core Graphics event tap that drops input before any app sees it. No dependencies.</p>
+      </div>
+      <pre class="code"><code>git clone https://github.com/nakulpatel0306/wipelock.git
+cd wipelock
+./scripts/build.sh    # builds WipeLock.app and dist/WipeLock-1.0.0.zip</code></pre>
+      <a class="button" href="https://github.com/nakulpatel0306/wipelock">View the code on GitHub</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img class="footer-duck" src="duck.webp" width="44" height="44" alt="">
+    <p>WipeLock by <a href="https://github.com/nakulpatel0306">Nakul Patel</a> · MIT License</p>
+  </footer>
+</body>
+</html>

@@ -1,2 +1,4 @@
 WipeLock
+build/
+dist/
 .DS_Store
