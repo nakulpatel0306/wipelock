@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T00:00:00Z",
+  "title": "Design System: WipeLock",
+  "extensions": {
+    "scope": "Website in site/ only. The native macOS app in Sources/ uses an older car-wash look and is not part of this system.",
+    "colorMeta": {
+      "signal-orange": { "role": "primary", "displayName": "Signal Orange", "canonical": "#ff4f00", "tonalRamp": ["#3d1400", "#6b2300", "#a33500", "#c73c00", "#ff4f00", "#ff7a40", "#ffab85", "#ffe0d1"] },
+      "signal-orange-deep": { "role": "primary", "displayName": "Signal Orange, Deep", "canonical": "#c73c00", "tonalRamp": ["#2e0e00", "#521900", "#7a2500", "#a33100", "#c73c00", "#e85a1f", "#f59a73", "#fcdccc"] },
+      "aluminium-field": { "role": "neutral", "displayName": "Aluminium Field", "canonical": "#d6d6d1", "tonalRamp": ["#1f1f1d", "#3a3a37", "#575753", "#77776f", "#9a9a94", "#bdbdb7", "#d6d6d1", "#f4f4f1"] },
+      "alloy-panel": { "role": "neutral", "displayName": "Alloy Panel", "canonical": "#e9e9e5", "tonalRamp": ["#1f1f1d", "#3a3a37", "#575753", "#77776f", "#9a9a94", "#bdbdb7", "#e9e9e5", "#fbfbf8"] },
+      "alloy-highlight": { "role": "neutral", "displayName": "Alloy Highlight", "canonical": "#f4f4f1", "tonalRamp": ["#1f1f1d", "#3a3a37", "#575753", "#77776f", "#9a9a94", "#bdbdb7", "#e9e9e5", "#f4f4f1"] },
+      "machined-groove": { "role": "neutral", "displayName": "Machined Groove", "canonical": "#bdbdb7", "tonalRamp": ["#1f1f1d", "#3a3a37", "#575753", "#77776f", "#9a9a94", "#bdbdb7", "#d6d6d1", "#f4f4f1"] },
+      "hairline-edge": { "role": "neutral", "displayName": "Hairline Edge", "canonical": "#a8a8a2", "tonalRamp": ["#1f1f1d", "#3a3a37", "#575753", "#77776f", "#a8a8a2", "#bdbdb7", "#d6d6d1", "#f4f4f1"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#141414", "tonalRamp": ["#141414", "#2a2a28", "#4a4a46", "#6c6c67", "#8a8a85", "#a8a8a2", "#d6d6d1", "#f4f4f1"] },
+      "ink-muted": { "role": "neutral", "displayName": "Ink, Muted", "canonical": "#4a4a46", "tonalRamp": ["#141414", "#2a2a28", "#4a4a46", "#6c6c67", "#8a8a85", "#a8a8a2", "#d6d6d1", "#f4f4f1"] },
+      "lcd-black": { "role": "neutral", "displayName": "LCD Black", "canonical": "#0d0e0d", "tonalRamp": ["#0d0e0d", "#23241f", "#3a3b36", "#55564f", "#8a8b85", "#b2b3ad", "#d6d6d0", "#ecece6"] },
+      "lcd-lit": { "role": "neutral", "displayName": "LCD Lit", "canonical": "#ecece6", "tonalRamp": ["#0d0e0d", "#23241f", "#3a3b36", "#55564f", "#8a8b85", "#b2b3ad", "#d6d6d0", "#ecece6"] },
+      "lcd-dim": { "role": "neutral", "displayName": "LCD Dim", "canonical": "#8a8b85", "tonalRamp": ["#0d0e0d", "#23241f", "#3a3b36", "#55564f", "#8a8b85", "#b2b3ad", "#d6d6d0", "#ecece6"] },
+      "lcd-unlit": { "role": "neutral", "displayName": "LCD Unlit", "canonical": "#23241f", "tonalRamp": ["#0d0e0d", "#23241f", "#3a3b36", "#55564f", "#8a8b85", "#b2b3ad", "#d6d6d0", "#ecece6"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles." },
+      "title": { "displayName": "Title", "purpose": "Install step titles." },
+      "body": { "displayName": "Body", "purpose": "All reading copy; 16px under 640px." },
+      "label": { "displayName": "Label", "purpose": "List terms, nav, button labels, LCD labels (550-650, 13-16px)." },
+      "lcd-display": { "displayName": "LCD Display", "purpose": "Uppercase Locked / Unlocked title on the display." },
+      "lcd-readout": { "displayName": "LCD Readout", "purpose": "Countdown, counters, meter value, report figures, step numerals." },
+      "mono": { "displayName": "Mono", "purpose": "Terminal block and inline code." }
+    },
+    "shadows": [
+      { "name": "object-float", "value": "0 40px 70px -40px rgb(20 20 20 / 0.5), 0 12px 24px -16px rgb(20 20 20 / 0.25)", "purpose": "The demo faceplate only." },
+      { "name": "button-lift", "value": "0 6px 14px -10px rgb(20 20 20 / 0.5)", "purpose": "Resting buttons." },
+      { "name": "button-pressed", "value": "0 2px 6px -4px rgb(20 20 20 / 0.5)", "purpose": "Buttons while pressed, with a 1px drop." },
+      { "name": "keycap-wall", "value": "inset 0 1px 0 rgb(255 255 255 / 0.55), 0 6px 0 var(--side), 0 12px 18px -8px rgb(20 20 20 / 0.5)", "purpose": "Keycap at rest; the 6px hard offset is the side wall. The only hard offset shadow in the system." },
+      { "name": "keycap-down", "value": "inset 0 1px 0 rgb(255 255 255 / 0.4), 0 1px 0 var(--side), 0 4px 8px -6px rgb(20 20 20 / 0.5)", "purpose": "Keycap pressed, with translateY(5px)." },
+      { "name": "seated-display", "value": "inset 0 0 0 1px #000, inset 0 2px 14px rgb(0 0 0 / 0.8), 0 0 0 4px #bdbdb7, 0 1px 0 5px #fff", "purpose": "LCD recessed into the alloy; the code block drops the inner glow." },
+      { "name": "switch-inset", "value": "inset 0 2px 5px rgb(20 20 20 / 0.35), 0 1px 0 #fff", "purpose": "Lock switch track." },
+      { "name": "live-glow", "value": "0 0 0 2px rgb(255 79 0 / 0.18), 0 1px 8px rgb(255 79 0 / 0.55)", "purpose": "The lock LED while locked." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Default easing for presses, chips, switch and rings." },
+      { "name": "ease-wipe", "value": "cubic-bezier(0.65, 0, 0.35, 1)", "purpose": "The 900ms wiper sweep and report reveal." },
+      { "name": "press", "value": "90-120ms", "purpose": "Keycap and button press." },
+      { "name": "switch", "value": "260ms", "purpose": "Lock switch knob slide." },
+      { "name": "chip-in", "value": "380ms", "purpose": "Blocked-input chip drops onto the display." },
+      { "name": "ring", "value": "620ms", "purpose": "Blocked-click ring and tag." },
+      { "name": "reduced-motion", "value": "1ms", "purpose": "All animation and transitions under prefers-reduced-motion; click rings skipped." }
+    ],
+    "breakpoints": [
+      { "name": "stack", "value": "960px" },
+      { "name": "mobile", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one orange action: Download.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Download for Mac</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border: 1px solid var(--edge, #a8a8a2); border-radius: 12px; background: var(--panel-hi, #f4f4f1); color: var(--ink, #141414); box-shadow: 0 6px 14px -10px rgb(20 20 20 / 0.5); font: 650 16px/1 \"Hanken Grotesk\", system-ui, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms; } .ds-btn-primary { background: var(--orange, #ff4f00); border-color: var(--orange-deep, #c73c00); } .ds-btn-primary:hover { background: #e84800; } .ds-btn:active { transform: translateY(1px); box-shadow: 0 2px 6px -4px rgb(20 20 20 / 0.5); } .ds-btn:focus-visible { outline: 2px solid var(--orange, #ff4f00); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Alloy-faced action, e.g. View on GitHub.",
+      "html": "<a class=\"ds-btn-2\" href=\"#\">View on GitHub</a>",
+      "css": ".ds-btn-2 { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border: 1px solid var(--edge, #a8a8a2); border-radius: 12px; background: var(--panel-hi, #f4f4f1); color: var(--ink, #141414); box-shadow: 0 6px 14px -10px rgb(20 20 20 / 0.5); font: 650 16px/1 \"Hanken Grotesk\", system-ui, sans-serif; text-decoration: none; transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms; } .ds-btn-2:hover { background: #fff; } .ds-btn-2:active { transform: translateY(1px); box-shadow: 0 2px 6px -4px rgb(20 20 20 / 0.5); } .ds-btn-2:focus-visible { outline: 2px solid var(--orange, #ff4f00); outline-offset: 3px; }"
+    },
+    {
+      "name": "Topbar Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Sticky translucent bar: mark, anchor links, small Download.",
+      "html": "<header class=\"ds-topbar\"><a class=\"ds-brand\" href=\"#\"><svg class=\"ds-mark\" viewBox=\"0 0 48 48\"><rect width=\"48\" height=\"48\" rx=\"11\" fill=\"#141414\"/><rect x=\"9\" y=\"10\" width=\"30\" height=\"29\" rx=\"6\" fill=\"#8e8e88\"/><rect x=\"9\" y=\"8\" width=\"30\" height=\"26\" rx=\"6\" fill=\"#ececea\"/><circle cx=\"16.5\" cy=\"15.5\" r=\"3.4\" fill=\"#ff4f00\"/></svg>WipeLock</a><nav class=\"ds-nav\"><a href=\"#\">Install</a><a href=\"#\">Specs</a><a href=\"#\">Source</a></nav><a class=\"ds-btn-sm\" href=\"#\">Download</a></header>",
+      "css": ".ds-topbar { display: flex; align-items: center; gap: 28px; padding: 14px 24px; background: rgb(214 214 209 / 0.86); backdrop-filter: saturate(1.2) blur(14px); border-bottom: 1px solid rgb(20 20 20 / 0.08); font-family: \"Hanken Grotesk\", system-ui, sans-serif; color: #141414; } .ds-brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 750; font-size: 19px; letter-spacing: -0.02em; } .ds-mark { width: 30px; height: 30px; } .ds-nav { display: flex; gap: 22px; margin-left: auto; } .ds-nav a { color: #4a4a46; text-decoration: none; font-weight: 550; font-size: 15px; } .ds-nav a:hover { color: #141414; } .ds-nav a:focus-visible, .ds-btn-sm:focus-visible { outline: 2px solid #ff4f00; outline-offset: 3px; } .ds-btn-sm { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border: 1px solid #c73c00; border-radius: 10px; background: #ff4f00; color: #141414; font: 650 15px/1 \"Hanken Grotesk\", system-ui, sans-serif; text-decoration: none; box-shadow: 0 6px 14px -10px rgb(20 20 20 / 0.5); } .ds-btn-sm:hover { background: #e84800; }"
+    },
+    {
+      "name": "LCD Display",
+      "kind": "custom",
+      "refersTo": "lcd-screen",
+      "description": "Recessed dot-matrix display with Doto readouts, input chips and a segment meter.",
+      "html": "<div class=\"ds-lcd\"><div class=\"ds-lcd-row\"><span class=\"ds-lcd-title\">Locked</span><span><span class=\"ds-lcd-label\">Blocked</span> <b class=\"ds-lcd-num\">012</b></span></div><div class=\"ds-lcd-log\"><span class=\"ds-chip\">A</span><span class=\"ds-chip\">K</span><span class=\"ds-chip ds-chip-click\">Click</span></div><div class=\"ds-segs\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on top\"></i><i></i><i></i><i></i><i></i></div></div>",
+      "css": ".ds-lcd { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 20px 22px; border-radius: 14px; background: #0d0e0d radial-gradient(circle, rgb(255 255 255 / 0.045) 0.8px, transparent 1.2px) 0 0 / 4px 4px; color: #ecece6; box-shadow: inset 0 0 0 1px #000, inset 0 2px 14px rgb(0 0 0 / 0.8), 0 0 0 4px #bdbdb7, 0 1px 0 5px #fff; font-family: \"Hanken Grotesk\", system-ui, sans-serif; } .ds-lcd-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; } .ds-lcd-title { font: 800 40px/1 Doto, \"Hanken Grotesk\", sans-serif; letter-spacing: 0.02em; text-transform: uppercase; } .ds-lcd-label { color: #8a8b85; font-size: 13px; font-weight: 600; } .ds-lcd-num { font: 800 26px/1 Doto, \"Hanken Grotesk\", sans-serif; font-variant-numeric: tabular-nums; } .ds-lcd-log { display: flex; gap: 8px; justify-content: flex-end; } .ds-chip { display: grid; place-items: center; min-width: 52px; height: 52px; padding: 0 10px; border: 1.5px solid #ecece6; border-radius: 9px; font: 800 24px/1 Doto, \"Hanken Grotesk\", sans-serif; text-transform: uppercase; } .ds-chip-click { font-size: 16px; border-color: #ff4f00; color: #ff4f00; } .ds-segs { display: grid; grid-template-columns: repeat(8, 7px); gap: 3px; } .ds-segs i { height: 16px; border-radius: 1.5px; background: #23241f; } .ds-segs i.on { background: #ecece6; } .ds-segs i.on.top { background: #ff4f00; }"
+    },
+    {
+      "name": "Keycaps",
+      "kind": "custom",
+      "refersTo": "keycap-light",
+      "description": "Light, dark and orange keycaps with a hard side wall; press drops them 5px.",
+      "html": "<div class=\"ds-keys\"><button class=\"ds-key ds-key-orange\"><span class=\"ds-legend\">⌘</span><span class=\"ds-sub\">command</span></button><button class=\"ds-key ds-key-dark\"><span class=\"ds-legend\">⇧</span><span class=\"ds-sub\">shift</span></button><button class=\"ds-key\"><span class=\"ds-legend\">U</span></button></div>",
+      "css": ".ds-keys { display: flex; gap: 12px; padding-bottom: 8px; } .ds-key { --cap: #fbfbf8; --side: #b8b8b2; --legend: #141414; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; width: 74px; height: 70px; padding: 9px 10px 12px; border: 0; border-radius: 13px; background: var(--cap); color: var(--legend); font-family: \"Hanken Grotesk\", system-ui, sans-serif; cursor: pointer; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 6px 0 var(--side), 0 12px 18px -8px rgb(20 20 20 / 0.5); transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 90ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-key:active { transform: translateY(5px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 1px 0 var(--side), 0 4px 8px -6px rgb(20 20 20 / 0.5); } .ds-key:focus-visible { outline: 2px solid #ff4f00; outline-offset: 3px; } .ds-legend { font-size: 26px; font-weight: 600; line-height: 1; } .ds-sub { font-size: 11px; font-weight: 650; opacity: 0.8; } .ds-key-orange { --cap: #ff4f00; --side: #c73c00; } .ds-key-dark { --cap: #2e2e2c; --side: #121211; --legend: #f4f4f1; }"
+    },
+    {
+      "name": "Lock Switch",
+      "kind": "custom",
+      "refersTo": "switch",
+      "description": "Inset pill track with a sliding knob and orange index line.",
+      "html": "<button class=\"ds-switch\" aria-pressed=\"true\"><span class=\"ds-track\"><span class=\"ds-knob\"></span></span>Unlock</button>",
+      "css": ".ds-switch { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: #141414; font: 650 13px/1 \"Hanken Grotesk\", system-ui, sans-serif; cursor: pointer; } .ds-switch:focus-visible { outline: 2px solid #ff4f00; outline-offset: 3px; } .ds-track { position: relative; width: 78px; height: 36px; border-radius: 999px; background: #c9c9c4; box-shadow: inset 0 2px 5px rgb(20 20 20 / 0.35), 0 1px 0 #fff; } .ds-knob { position: absolute; top: 3px; left: 3px; width: 44px; height: 30px; border-radius: 999px; background: linear-gradient(180deg, #fff, #dcdcd7); box-shadow: 0 2px 4px rgb(20 20 20 / 0.35), inset 0 -2px 0 rgb(20 20 20 / 0.08); transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-knob::after { content: \"\"; position: absolute; top: 8px; bottom: 8px; left: 50%; width: 2px; margin-left: -1px; border-radius: 1px; background: #ff4f00; } .ds-switch[aria-pressed=\"false\"] .ds-knob { transform: translateX(28px); } .ds-switch[aria-pressed=\"false\"] .ds-knob::after { background: #8a8a85; }"
+    },
+    {
+      "name": "Ruled Steps",
+      "kind": "custom",
+      "refersTo": "steps",
+      "description": "Numbered list opened by a 2px ink rule, Doto numerals in deep orange, groove rules between rows.",
+      "html": "<ol class=\"ds-steps\"><li><h3>Unzip and open it</h3><p>Drag WipeLock.app into Applications and open it.</p></li><li><h3>Choose Open Anyway</h3><p>System Settings › Privacy &amp; Security › Open Anyway.</p></li></ol>",
+      "css": ".ds-steps { counter-reset: step; list-style: none; margin: 0; padding: 0; border-top: 2px solid #141414; font: 400 17px/1.55 \"Hanken Grotesk\", system-ui, sans-serif; color: #141414; } .ds-steps li { counter-increment: step; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 20px; padding: 26px 0; border-bottom: 1px solid #bdbdb7; } .ds-steps li::before { content: counter(step); grid-row: span 2; font: 800 44px/0.9 Doto, \"Hanken Grotesk\", sans-serif; color: #c73c00; } .ds-steps h3 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.015em; } .ds-steps p { margin: 0; color: #4a4a46; max-width: 60ch; }"
+    },
+    {
+      "name": "Terminal Block",
+      "kind": "card",
+      "refersTo": "code-block",
+      "description": "LCD-black code block seated in the alloy with orange prompts.",
+      "html": "<pre class=\"ds-code\"><code><span class=\"ds-prompt\">$</span> git clone https://github.com/nakulpatel0306/wipelock.git\n<span class=\"ds-prompt\">$</span> ./scripts/build.sh\n<span class=\"ds-out\">Built build/WipeLock.app</span></code></pre>",
+      "css": ".ds-code { margin: 0; overflow-x: auto; padding: 24px 26px; border-radius: 16px; background: #0d0e0d; color: #ecece6; box-shadow: inset 0 0 0 1px #000, 0 0 0 4px #bdbdb7, 0 1px 0 5px #fff; font: 500 15px/1.8 ui-monospace, \"SF Mono\", Menlo, monospace; } .ds-prompt { color: #ff4f00; user-select: none; } .ds-out { color: #8a8b85; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Instrument Faceplate",
+    "overview": "The page is a piece of hardware, not a marketing page with a screenshot. A light anodised-aluminium field carries flat alloy panels with hairline edges, a recessed black dot-matrix display, real keycaps with side walls, and a toggle switch. The visitor pokes the panel and the display answers. The pinned reference is Teenage Engineering: industrial, exact, quietly playful through mechanism rather than through mascots or cartoon art.\n\nDensity is calm. Two-column grids split a short claim on the left from the evidence on the right (the live panel, a numbered install list, a spec sheet, a terminal). Text is set in one grotesk at heavy weights with tight negative tracking for headlines; the dot-matrix face appears only on the display and on step numerals, where a device would print numbers. Everything else is grey-on-grey with a single signal orange reserved for things that are live or actionable.\n\nThe site must not read as childish (a durable brand commitment): character comes from machined detail and motion that behaves like a mechanism, never from illustration.",
+    "keyCharacteristics": [
+      "Warm light-grey aluminium field with slightly lighter alloy panels; no white page.",
+      "One signal orange, used only for live state and the primary action.",
+      "A black LCD surface (display, code block) set into the alloy with a groove ring.",
+      "Hanken Grotesk for all reading text; Doto dot-matrix only for device readouts.",
+      "Physical depth on physical objects (panel, keycaps, switch); flat everywhere else.",
+      "Ruled lists (hairline grooves, a 2px ink top rule) instead of cards."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Orange is the only chromatic colour on the page and it marks only live state or the primary action. If it isn't on, blocked, or the thing to press, it is grey.", "section": "colors" },
+      { "name": "The Dark Glass Rule", "body": "Black appears only as a display surface (the LCD and the terminal), always inset into the alloy with the groove ring. The page never goes dark.", "section": "colors" },
+      { "name": "The Device Voice Rule", "body": "Doto is for numbers and status a machine would print: display readouts, counters, step numerals. Never for headlines, body copy or buttons.", "section": "typography" },
+      { "name": "The Plain Colon Rule", "body": "Time separators inside Doto readouts are set in Hanken Grotesk 700, because Doto's own colon reads as a dagger at display sizes.", "section": "typography" },
+      { "name": "The Real Object Rule", "body": "Only things that are objects in the world (the faceplate, keycaps, switch, displays, buttons) get depth. Text blocks, lists and sections stay flat and ruled; there are no cards.", "section": "elevation" },
+      { "name": "The Side Wall Rule", "body": "A hard, zero-blur offset shadow exists only as a keycap's side wall. It is not a general decoration.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep orange (#ff4f00) for live state and the primary action only: LED, ⌘ key, primary button, focus ring, blocked feedback.",
+      "Do inset every black surface into the alloy with the 4px groove ring and 1px white lip.",
+      "Do set device numbers and status in Doto 800 with tabular figures, and set colons in Hanken Grotesk.",
+      "Do separate content with 1px groove rules and open lists with a 2px ink rule instead of using cards.",
+      "Do give physical objects physical behaviour: keys press 5px, buttons drop 1px, the switch knob slides, all on `cubic-bezier(0.16, 1, 0.3, 1)`.",
+      "Do collapse all animation and transitions to 1ms under prefers-reduced-motion, and skip the click rings entirely.",
+      "Do let Tab and browser shortcuts through any demo that catches keys."
+    ],
+    "donts": [
+      "Don't use a dark page background or a dark hero; black belongs to displays only.",
+      "Don't introduce a second accent colour or tint the greys toward a hue.",
+      "Don't use mascots, the rubber-duck art or cartoon illustration on the site; the duck stays the native app's icon.",
+      "Don't set headlines, body copy or buttons in Doto.",
+      "Don't use hard zero-blur offset shadows outside keycap side walls.",
+      "Don't wrap sections or list items in shadowed cards.",
+      "Don't apply this system to the native app in `Sources/` without a separate decision; it currently has its own car-wash look."
+    ]
+  }
+}

@@ -2,9 +2,8 @@ import Cocoa
 
 // MARK: - Duck
 //
-// The mascot: a rubber duck in a shower cap with a sponge and spray bottle, the same picture
-// as the website's (site/duck.webp). It ships inside WipeLock.app; a bare `swiftc` build run
-// from the repo reads it straight from Resources/.
+// The mascot: a rubber duck in a shower cap with a sponge and spray bottle. It ships inside
+// WipeLock.app; a bare `swiftc` build run from the repo reads it straight from Resources/.
 let duckImage: CGImage? = {
     let url = Bundle.main.url(forResource: "duck", withExtension: "png") ?? URL(fileURLWithPath: "Resources/duck.png")
     guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }

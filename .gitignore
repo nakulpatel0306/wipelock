@@ -2,3 +2,4 @@ WipeLock
 build/
 dist/
 .DS_Store
+.impeccable/hook.cache.json

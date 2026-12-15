@@ -1,6 +1,6 @@
 # WipeLock - Lock Your Mac's Keyboard And Trackpad While You Clean
 
-A small macOS utility that locks the keyboard and trackpad so you can wipe them down, and turns your screen into a little car wash while it does. A fullscreen cover goes up on every display, every key press, click and gesture is swallowed (keys float off in soap bubbles, clicks get a comic *SPLISH!*), and one shortcut brings it all back. Try the lock screen on the **[website](https://nakulpatel0306.github.io/wipelock/)**.
+A small macOS utility that locks the keyboard and trackpad so you can wipe them down, and turns your screen into a little car wash while it does. A fullscreen cover goes up on every display, every key press, click and gesture is swallowed (keys float off in soap bubbles, clicks get a comic *SPLISH!*), and one shortcut brings it all back. Try the browser demo on the **[website](https://nakulpatel0306.github.io/wipelock/)**.
 
 ![The WipeLock lock screen: a rubber duck in a shower cap above Scrub-a-dub-dub, soap bubbles carrying the keys that were pressed, comic bursts for clicks, and press Cmd Shift U to unlock, with a countdown, a shine meter and a count of blocked inputs](docs/lock-screen.png)
 
@@ -55,7 +55,7 @@ WipeLock installs a Core Graphics event tap at the head of the HID event stream 
 │   ├── Lock.swift          # Lock state, the event tap and unlocking
 │   ├── Views.swift         # The cover: keycaps, gauges, shine meter and the finish card
 │   ├── Effects.swift       # Soap bubbles, comic bursts and the squeegee
-│   ├── Duck.swift          # The duck mascot, drawn from the same shapes as the website's
+│   ├── Duck.swift          # The duck mascot on the lock screen
 │   └── Theme.swift         # Palette, fonts and text outlines
 ├── Resources/              # Fredoka, the display font, and its licence (SIL OFL)
 ├── scripts/
