@@ -6,7 +6,7 @@ A small macOS utility that locks the keyboard and trackpad so you can wipe them 
 
 ## Download
 
-<img src="docs/icon.png" alt="The WipeLock app icon: a rubber duck in a shower cap holding a sponge and spray bottle under a shower head, sitting in suds" width="128" align="right">
+<img src="docs/icon.png" alt="The WipeLock app icon: a laughing rubber duck in a shower cap with a sponge and spray bottle, in suds under a shower on blue tiles" width="128" align="right">
 
 **[Download WipeLock](https://github.com/nakulpatel0306/wipelock/releases/latest)** (free, macOS 11 or later, Apple silicon and Intel). Unzip it, drag **WipeLock.app** into **Applications** and open it from there.
 

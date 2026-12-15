@@ -17,10 +17,10 @@ for ARCH in arm64 x86_64; do
 done
 lipo -create build/WipeLock-arm64 build/WipeLock-x86_64 -output $APP/Contents/MacOS/WipeLock
 
-# The icon draws the app's own duck and bubbles, so it's rebuilt with them every time
-swiftc -parse-as-library scripts/make-icon.swift Sources/{Duck,Effects,Theme,Settings}.swift -o build/make-icon
+# The app icon, at every size macOS wants, from the artwork in Resources/
+swiftc scripts/make-icon.swift -o build/make-icon
 rm -rf build/AppIcon.iconset
-build/make-icon build/AppIcon.iconset
+build/make-icon Resources/icon.png build/AppIcon.iconset
 iconutil -c icns build/AppIcon.iconset -o build/AppIcon.icns
 cp build/AppIcon.icns $APP/Contents/Resources/AppIcon.icns
 

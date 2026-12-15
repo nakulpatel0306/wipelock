@@ -332,6 +332,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
   display: flex; align-items: center; gap: 10px;
   margin: 0; font: 700 21px/1 var(--display);
 }
+.brand img { width: 48px; height: 48px; filter: drop-shadow(0 4px 10px rgb(10 6 40 / 0.5)); }
 .demo-note { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 .pill {
   padding: 7px 14px;
