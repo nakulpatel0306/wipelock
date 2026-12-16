@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "${0:A:h}/.."
 
-VERSION=1.0.0
+VERSION=1.1.0
 APP=build/WipeLock.app
 ZIP=dist/WipeLock-$VERSION.zip
 
@@ -17,15 +17,15 @@ for ARCH in arm64 x86_64; do
 done
 lipo -create build/WipeLock-arm64 build/WipeLock-x86_64 -output $APP/Contents/MacOS/WipeLock
 
-# The app icon, at every size macOS wants, from the artwork in Resources/
+# The app icon, drawn at every size macOS wants
 swiftc scripts/make-icon.swift -o build/make-icon
 rm -rf build/AppIcon.iconset
-build/make-icon Resources/icon.png build/AppIcon.iconset
+build/make-icon build/AppIcon.iconset
 iconutil -c icns build/AppIcon.iconset -o build/AppIcon.icns
 cp build/AppIcon.icns $APP/Contents/Resources/AppIcon.icns
 
-# The duck, and the lock screen's display font with its licence (SIL Open Font License)
-cp Resources/Fredoka.ttf Resources/OFL.txt Resources/duck.png $APP/Contents/Resources/
+# The lock screen's fonts with their licence (SIL Open Font License)
+cp Resources/HankenGrotesk.ttf Resources/Doto.ttf Resources/OFL.txt $APP/Contents/Resources/
 
 # Not LSUIElement: WipeLock has to become the frontmost app to cover the screen and show its alerts.
 cat > $APP/Contents/Info.plist <<PLIST

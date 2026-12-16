@@ -1,6 +1,6 @@
 import Cocoa
 
-// MARK: - Theme (a car wash at night: deep ink, bubblegum suds, one rubber duck)
+// MARK: - Theme (anodised aluminium, a black dot-matrix display and one signal orange, like the website)
 
 extension NSColor {
     convenience init(hex: UInt32, alpha: CGFloat = 1) {
@@ -12,43 +12,67 @@ extension NSColor {
 }
 
 enum Palette {
-    static let background = NSColor(hex: 0x120E33)
-    static let backgroundTop = NSColor(hex: 0x18124D)
-    static let deep = NSColor(hex: 0x0B0824)
-    static let surface = NSColor(hex: 0x1E1757)
-    static let line = NSColor(hex: 0x3A2F8F)
-    static let text = NSColor(hex: 0xF6F3FF)
-    static let body = NSColor(hex: 0xC9C3F0)
-    static let muted = NSColor(hex: 0x9A91D6)
-    static let aqua = NSColor(hex: 0x45ECDF)
-    static let aquaEdge = NSColor(hex: 0x179C93)
-    static let violet = NSColor(hex: 0xA68BFF)
-    static let pink = NSColor(hex: 0xFF5CAD)
-    static let yellow = NSColor(hex: 0xFFD447)
-    static let keycap = NSColor(hex: 0x2B2275)
-    static let keycapBorder = NSColor(hex: 0x4A3FB0)
+    static let field = NSColor(hex: 0xD6D6D1)
+    static let panel = NSColor(hex: 0xE9E9E5)
+    static let panelHighlight = NSColor(hex: 0xF4F4F1)
+    static let groove = NSColor(hex: 0xBDBDB7)
+    static let edge = NSColor(hex: 0xA8A8A2)
+    static let ink = NSColor(hex: 0x141414)
+    static let inkMuted = NSColor(hex: 0x4A4A46)
+    static let orange = NSColor(hex: 0xFF4F00)
+    static let orangeDeep = NSColor(hex: 0xC73C00)
+    static let lcd = NSColor(hex: 0x0D0E0D)
+    static let lcdLit = NSColor(hex: 0xECECE6)
+    static let lcdDim = NSColor(hex: 0x8A8B85)
+    static let lcdUnlit = NSColor(hex: 0x23241F)
 }
 
-// Fredoka ships inside WipeLock.app. A bare `swiftc` build has no bundle to load it from,
-// so it falls back to SF Rounded, which has the same friendly shape.
-private let hasFredoka: Bool = {
-    guard let url = Bundle.main.url(forResource: "Fredoka", withExtension: "ttf") else { return false }
-    return CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
-}()
+// Hanken Grotesk and Doto ship inside WipeLock.app as variable fonts. A bare `swiftc` build has
+// no bundle to load them from, so it falls back to SF Pro and SF Mono.
+// Returns the family name the file registers under, which isn't always the file's name
+// (the Doto build is called "Doto Black")
+private func registerFont(_ name: String) -> String? {
+    guard let url = Bundle.main.url(forResource: name, withExtension: "ttf"),
+          CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil),
+          let descriptor = (CTFontManagerCreateFontDescriptorsFromURL(url as CFURL) as? [CTFontDescriptor])?.first
+    else { return nil }
+    return CTFontDescriptorCopyAttribute(descriptor, kCTFontFamilyNameAttribute) as? String
+}
 
-func displayFont(_ size: CGFloat, _ weight: NSFont.Weight) -> NSFont {
-    if hasFredoka {
-        let name = weight.rawValue >= NSFont.Weight.bold.rawValue ? "Fredoka-Bold"
-            : weight.rawValue >= NSFont.Weight.semibold.rawValue ? "Fredoka-SemiBold" : "Fredoka-Medium"
-        if let font = NSFont(name: name, size: size) { return font }
+private let hanken = registerFont("HankenGrotesk")
+private let doto = registerFont("Doto")
+
+// Both fonts have one weight axis, set directly so any weight the website uses is available
+private func variableFont(_ family: String, size: CGFloat, weight: CGFloat) -> NSFont? {
+    let wght = 0x7767_6874 // 'wght'
+    let descriptor = CTFontDescriptorCreateWithAttributes([
+        kCTFontFamilyNameAttribute: family,
+        kCTFontVariationAttribute: [wght: weight],
+    ] as CFDictionary)
+    let font = CTFontCreateWithFontDescriptor(descriptor, size, nil) as NSFont
+    return font.familyName == family ? font : nil
+}
+
+// Weights are CSS numbers (400 regular, 600 semibold, 800 extrabold) to match DESIGN.md
+func textFont(_ size: CGFloat, _ weight: CGFloat = 400) -> NSFont {
+    if let hanken, let font = variableFont(hanken, size: size, weight: weight) { return font }
+    return NSFont.systemFont(ofSize: size, weight: systemWeight(weight))
+}
+
+// The dot-matrix face on the display
+func dotFont(_ size: CGFloat, _ weight: CGFloat = 800) -> NSFont {
+    if let doto, let font = variableFont(doto, size: size, weight: weight) { return font }
+    return NSFont.monospacedSystemFont(ofSize: size * 0.9, weight: systemWeight(weight))
+}
+
+private func systemWeight(_ weight: CGFloat) -> NSFont.Weight {
+    switch weight {
+    case ..<450: return .regular
+    case ..<550: return .medium
+    case ..<650: return .semibold
+    case ..<750: return .bold
+    default: return .heavy
     }
-    let base = NSFont.systemFont(ofSize: size, weight: weight == .bold ? .heavy : weight)
-    guard let descriptor = base.fontDescriptor.withDesign(.rounded) else { return base }
-    return NSFont(descriptor: descriptor, size: size) ?? base
-}
-
-func bodyFont(_ size: CGFloat, _ weight: NSFont.Weight = .regular) -> NSFont {
-    NSFont.systemFont(ofSize: size, weight: weight)
 }
 
 func makeLabel(_ text: String, font: NSFont, color: NSColor, tracking: CGFloat = 0) -> NSTextField {
@@ -64,7 +88,7 @@ func makeLabel(_ text: String, font: NSFont, color: NSColor, tracking: CGFloat =
     return label
 }
 
-// The outline of a string, so it can be filled and stroked like any other shape.
+// The outline of a string, so it can be filled like any other shape.
 // Each run keeps its own font, so symbols like ⌘ fall back to a font that has them.
 func textPath(_ string: String, font: NSFont) -> CGPath {
     let line = CTLineCreateWithAttributedString(NSAttributedString(string: string, attributes: [.font: font]))
@@ -90,4 +114,19 @@ func textPath(_ string: String, font: NSFont) -> CGPath {
 
 func formatTime(_ seconds: Int) -> String {
     String(format: "%d:%02d", seconds / 60, seconds % 60)
+}
+
+// A number in the dot face. Doto's own colon reads as a dagger at display sizes,
+// so the separator is set in the text face, as on the website.
+func dotNumber(_ text: String, size: CGFloat, color: NSColor = Palette.lcdLit) -> NSAttributedString {
+    let result = NSMutableAttributedString()
+    for character in text {
+        let isColon = character == ":"
+        result.append(NSAttributedString(string: String(character), attributes: [
+            .font: isColon ? textFont(size * 0.9, 700) : dotFont(size),
+            .foregroundColor: color,
+            .kern: isColon ? size * 0.04 : 0,
+        ]))
+    }
+    return result
 }

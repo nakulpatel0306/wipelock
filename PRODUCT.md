@@ -27,7 +27,7 @@ A single-purpose utility that does one thing completely: a Core Graphics event t
 
 ## Brand Commitments
 - Name: WipeLock. Unlock shortcut: ⌘ ⇧ U.
-- The site must not read as childish (user, 2026-12-15). The rubber-duck mascot is dropped from the site; the duck art is still the native app's icon.
+- The site must not read as childish (user, 2026-12-15). The rubber-duck mascot is dropped from the site and, since 2026-12-16, from the native app and its icon too.
 - Pinned reference for the site's look: Teenage Engineering (user's choice).
 
 ## Evidence on Hand

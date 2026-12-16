@@ -179,7 +179,7 @@ components:
 
 # Design System: WipeLock
 
-Scope: this system covers the website in `site/` only. The native macOS app in `Sources/` still uses an older car-wash look (and its duck app icon); it is not part of this system and none of these rules describe it.
+Scope: this system covers the website in `site/` and, since 2026-12-16, the native macOS app in `Sources/`, whose lock screen uses the same palette, fonts, display and keycaps (sized for a full screen) and whose icon is the keycap mark.
 
 ## Overview
 
@@ -326,7 +326,7 @@ LCD black with lit text in 15px mono at 1.8 line height, 16px corners, the groov
 ### Don't:
 - **Don't** use a dark page background or a dark hero; black belongs to displays only.
 - **Don't** introduce a second accent colour or tint the greys toward a hue.
-- **Don't** use mascots, the rubber-duck art or cartoon illustration on the site; the duck stays the native app's icon.
+- **Don't** use mascots, the rubber-duck art or cartoon illustration, on the site or in the app.
 - **Don't** set headlines, body copy or buttons in Doto.
 - **Don't** use hard zero-blur offset shadows outside keycap side walls.
 - **Don't** wrap sections or list items in shadowed cards.

@@ -60,7 +60,7 @@ private let callback: CGEventTapCallBack = { _, type, event, _ in
         // Holding a key down repeats it; count the press once
         if event.getIntegerValueField(.keyboardEventAutorepeat) == 0 { caught = .key(keyLabel(for: event)) }
     case .leftMouseDown, .rightMouseDown, .otherMouseDown:
-        caught = .click
+        caught = .click(right: type == .rightMouseDown)
     case .scrollWheel:
         // One swipe sends dozens of scroll events; only the first one counts
         if event.getIntegerValueField(.scrollWheelEventScrollPhase) == 1 { caught = .scroll }

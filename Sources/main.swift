@@ -48,7 +48,7 @@ for screen in NSScreen.screens {
     let window = CoverWindow(contentRect: screen.frame, styleMask: .borderless,
                              backing: .buffered, defer: false, screen: screen)
     window.level = .screenSaver
-    window.backgroundColor = Palette.background
+    window.backgroundColor = Palette.field
     window.isOpaque = true
     window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
     window.setFrame(screen.frame, display: true)
@@ -72,7 +72,6 @@ NSAnimationContext.runAnimationGroup { context in
     context.duration = reduceMotion ? 0 : 0.35
     windows.forEach { $0.animator().alphaValue = 1 }
 }
-covers.forEach { $0.layoutSubtreeIfNeeded(); $0.startWash() }
 
 // MARK: - Safety-net countdown
 
